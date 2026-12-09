@@ -1,0 +1,66 @@
+# ============================================================
+# 下载专用 · 内联规则片段（rules: 直接写进主配置的版本）
+# ------------------------------------------------------------
+# 校验日期 : 2026-12-09
+# 校验方式 : Cloudflare DoH (1.1.1.1) + Google DoH (dns.google)
+#
+# 前提：proxy-groups 里必须存在名为「下载专用」的组，
+#       否则 Clash 启动即报 proxy [下载专用] not found。
+#
+# 位置：整段必须放在 GEOIP,CN / MATCH 之前（Clash 是首次匹配生效）。
+# ============================================================
+
+rules:
+
+  # ── AI 编程工具 ──────────────────────────────────────────
+  - DOMAIN-SUFFIX,workbuddy.ai,下载专用
+  - DOMAIN-SUFFIX,codebuddy.ai,下载专用
+
+  # ── Docker / 容器镜像 ────────────────────────────────────
+  - DOMAIN-SUFFIX,download.docker.com,下载专用
+  - DOMAIN-SUFFIX,production.cloudfront.docker.com,下载专用
+  - DOMAIN-SUFFIX,auth.docker.io,下载专用
+  - DOMAIN-SUFFIX,registry-1.docker.io,下载专用
+  - DOMAIN-SUFFIX,ghcr.io,下载专用
+  - DOMAIN-SUFFIX,githubusercontent.com,下载专用
+  - DOMAIN-SUFFIX,codeload.github.com,下载专用
+  - DOMAIN-SUFFIX,jsdelivr.net,下载专用
+
+  # ── JetBrains ────────────────────────────────────────────
+  - DOMAIN-SUFFIX,download.jetbrains.com,下载专用
+  - DOMAIN-SUFFIX,download-cdn.jetbrains.com,下载专用
+  - DOMAIN-SUFFIX,downloads.marketplace.jetbrains.com,下载专用
+  - DOMAIN-SUFFIX,plugins.jetbrains.com,下载专用
+  - DOMAIN-SUFFIX,cache-redirector.jetbrains.com,下载专用
+  - DOMAIN-SUFFIX,jb.gg,下载专用
+
+  # ── Ubuntu / Debian ──────────────────────────────────────
+  - DOMAIN-SUFFIX,archive.ubuntu.com,下载专用
+  - DOMAIN-SUFFIX,security.ubuntu.com,下载专用
+  - DOMAIN-SUFFIX,ports.ubuntu.com,下载专用
+  - DOMAIN-SUFFIX,old-releases.ubuntu.com,下载专用
+  - DOMAIN-SUFFIX,esm.ubuntu.com,下载专用
+  - DOMAIN-SUFFIX,deb.debian.org,下载专用
+  - DOMAIN-SUFFIX,security.debian.org,下载专用
+  - DOMAIN-SUFFIX,ftp.debian.org,下载专用
+
+  # ── Fedora ───────────────────────────────────────────────
+  - DOMAIN-SUFFIX,dl.fedoraproject.org,下载专用
+  - DOMAIN-SUFFIX,download.fedoraproject.org,下载专用
+  - DOMAIN-SUFFIX,mirrors.fedoraproject.org,下载专用
+  - DOMAIN-SUFFIX,kojipkgs.fedoraproject.org,下载专用
+  - DOMAIN-SUFFIX,mirrors.kernel.org,下载专用
+
+  # ── Apache / Maven / Gradle ──────────────────────────────
+  - DOMAIN-SUFFIX,downloads.apache.org,下载专用
+  - DOMAIN-SUFFIX,dlcdn.apache.org,下载专用
+  - DOMAIN-SUFFIX,archive.apache.org,下载专用
+  - DOMAIN-SUFFIX,dist.apache.org,下载专用
+  - DOMAIN-SUFFIX,repo1.maven.org,下载专用
+  - DOMAIN-SUFFIX,repo.maven.apache.org,下载专用
+  - DOMAIN-SUFFIX,services.gradle.org,下载专用
+  - DOMAIN-SUFFIX,downloads.gradle.org,下载专用
+  - DOMAIN-SUFFIX,plugins.gradle.org,下载专用
+
+  # ── SourceForge ──────────────────────────────────────────
+  - DOMAIN-SUFFIX,sourceforge.net,下载专用
